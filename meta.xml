@@ -1,0 +1,37 @@
+<meta>
+    <info author="EDWARD" name="Anti Gaming Chair" version="1.2.2" type="script" description="Anti Gaming Chair" />
+    <script src="server/config.lua" type="server" />
+    <script src="server/modules/core.lua" type="server" />
+    <script src="server/modules/exempt.lua" type="server" />
+    <script src="server/modules/moderation.lua" type="server" />
+    <script src="server/modules/reporters.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+    <script src="server/behavior.lua" type="server" />
+    <script src="server/modules/combat.lua" type="server" />
+    <script src="server/modules/movement.lua" type="server" />
+    <script src="server/modules/health.lua" type="server" />
+    <script src="server/modules/weapons.lua" type="server" />
+    <script src="server/modules/vehicles.lua" type="server" />
+    <script src="server/modules/exploits.lua" type="server" />
+    <script src="server/modules/panel.lua" type="server" />
+    <script src="server/modules/protection.lua" type="server" />
+    <script src="server/modules/telemetry.lua" type="server" />
+    <script src="client/behavior.lua" type="client" cache="false" />
+    <script src="client/modules/panel.lua" type="client" cache="false" />
+    <script src="client/modules/telemetry.lua" type="client" cache="false" />
+    <file src="client/panel/index.html" />
+    <file src="client/panel/style.css" />
+    <file src="client/panel/app.js" />
+    <file src="client/panel/fx.js" />
+    <file src="client/panel/blur.fx" />
+    <export function="allowTeleport" type="server" />
+    <aclrequest>
+        <right name="function.addDebugHook" access="true" />
+        <right name="function.kickPlayer" access="true" />
+        <right name="function.banPlayer" access="true" />
+        <right name="function.addBan" access="true" />
+        <right name="function.removeBan" access="true" />
+        <right name="function.setBanNick" access="true" />
+        <right name="function.getBans" access="true" />
+    </aclrequest>
+</meta>

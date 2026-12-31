@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGC Operations Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="fx-layer"><i class="fx fx-glow a"></i><i class="fx fx-glow b"></i><i class="fx-lines"></i><i class="fx fx-beam"></i><i class="fx fx-slice" id="fx-slice"></i></div>
+
+    <header id="win-bar" class="win-bar">
+      <span class="win-diamond"></span><span class="win-title glitch" data-t="ANTI GAMING CHAIR">ANTI GAMING CHAIR</span>
+      <span class="win-hint">Drag to move &bull; Esc to close</span>
+      <button type="button" id="scan-toggle" class="win-fx" title="Screen scan on / off">SCAN</button>
+      <button type="button" id="fx-toggle" class="win-fx" title="Animations on / off">FX</button>
+      <button type="button" class="win-size" data-size="-1" title="Smaller">&#8722;</button>
+      <button type="button" class="win-size" data-size="1" title="Bigger">+</button>
+      <button id="win-close" type="button" class="win-close" title="Close">&#10005;</button>
+    </header>
+
+    <section id="view-loading" class="view loading-view">
+      <div class="loading-card">
+        <div class="loading-ring" aria-hidden="true"></div>
+        <div>Loading Anti Gaming Chair...</div>
+      </div>
+    </section>
+
+    <section id="view-login" class="view login-view hidden">
+      <div class="login-glow"></div>
+      <div class="login-card">
+        <div class="f-tag">// SECURE ACCESS</div>
+        <h1 class="glitch" data-t="OPERATIONS">OPERATIONS</h1>
+        <p class="login-copy">Identity verification is required before the live monitoring console opens.</p>
+        <div class="field">
+          <label for="login-user">Username</label>
+          <input id="login-user" type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Enter console username">
+        </div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <input id="login-pass" type="password" maxlength="128" autocomplete="off" placeholder="Enter console password">
+        </div>
+        <div id="login-status" class="login-status" role="status"></div>
+        <div class="login-actions">
+          <button id="login-cancel" type="button" class="btn ghost">Cancel</button>
+          <button id="login-submit" type="button" class="btn primary">Continue</button>
+        </div>
+        <div class="f-foot">
+          <div><span>SYSTEM</span><b>ANTI GAMING CHAIR</b></div>
+          <div><span>ACCESS</span><b>RATE LIMITED / AUDITED</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-console" class="view console-view hidden">
+      <div class="shell">
+        <nav class="topnav side">
+          <button class="navtab active" data-tab="overview" type="button">📊 Dashboard</button>
+          <button class="navtab" data-tab="players" type="button">👥 Players</button>
+          <button class="navtab" data-tab="moderation" type="button">🛡️ Moderation</button>
+          <button class="navtab" data-tab="detection" type="button">🚨 Detections</button>
+          <button class="navtab" data-tab="security" type="button">🔨 Ban requests</button>
+          <button class="navtab" data-tab="logs" type="button">📜 Logs</button>
+          <button class="navtab" data-tab="settings" type="button">⚙️ Settings</button>
+          <div class="nav-spacer"></div>
+          <span class="nav-version" id="hdr-version"></span>
+          <button class="btn small ghost" id="btn-signout" type="button">🚪 Sign out</button>
+        </nav>
+
+        <div class="content">
+          <section class="tabpane active" id="tab-overview">
+            <div class="page-head">
+              <div><h2>📊 Dashboard</h2><p class="sub">Server status at a glance.</p></div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <div class="tiles">
+              <div class="tile blue"><span>👥 Online</span><b id="t-online">0</b></div>
+              <div class="tile red"><span>🚨 Suspicious</span><b id="t-sus">0</b></div>
+              <div class="tile amber"><span>🔨 Pending bans</span><b id="t-req">0</b></div>
+              <div class="tile green"><span>👮 Trusted admins</span><b id="t-adm">0</b></div>
+            </div>
+            <div class="grid-2">
+              <section class="card">
+                <div class="card-head"><h3>🎯 Selected player</h3></div>
+                <div id="ov-monitor" class="monitor-body"></div>
+              </section>
+              <section class="card">
+                <div class="card-head"><h3>🛰️ Latest activity</h3></div>
+                <div id="ov-feed" class="feed"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="tabpane" id="tab-moderation">
+            <div class="page-head">
+              <div><h2>🛡️ Moderation</h2><p class="sub">Kick, ban and unban players.</p></div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <section class="card">
+              <div class="card-head"><h3>👥 Online players</h3></div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Name</th><th>Serial / IP</th><th class="right">Action</th></tr></thead>
+                  <tbody id="mod-online"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>⛔ Banned players</h3><span class="pill neutral" id="mod-ban-count">0</span></div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Name</th><th>Banned</th><th>Time left</th><th class="right">Action</th></tr></thead>
+                  <tbody id="mod-bans"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>📄 Ban details</h3></div>
+              <div id="mod-detail"></div>
+            </section>
+          </section>
+
+          <section class="tabpane" id="tab-players">
+            <div class="page-head">
+              <div>
+                <h2>👥 Players</h2>
+                <p class="sub">Tracked players, scores and recorded evidence.</p>
+              </div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <div class="split">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Roster</div>
+                    <h3>Tracked Players</h3>
+                  </div>
+                  <input id="pl-search" class="search" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Search name or serial">
+                </div>
+                <div class="table-wrap tall">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Player</th><th>Score</th><th>Tier</th><th>State</th><th>Last detection</th><th class="right">Action</th></tr>
+                    </thead>
+                    <tbody id="pl-body"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Details</div>
+                    <h3 id="pl-detail-title">Select a player</h3>
+                  </div>
+                </div>
+                <div id="pl-detail" class="detail-body"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="tabpane" id="tab-detection">
+            <div class="page-head">
+              <div>
+                <h2>🚨 Detections</h2>
+                <p class="sub">Recent cheat signals and supporting evidence.</p>
+              </div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">Signals</div>
+                  <h3>Recent Detections</h3>
+                </div>
+                <span class="pill neutral" id="det-count">0 events</span>
+              </div>
+              <div class="table-wrap tall">
+                <table class="table">
+                  <thead>
+                    <tr><th>Player</th><th>Signal</th><th>Source</th><th>Confidence</th><th>Points</th><th>When</th></tr>
+                  </thead>
+                  <tbody id="det-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="tabpane" id="tab-logs">
+            <div class="page-head">
+              <div>
+                <h2>📜 Logs</h2>
+                <p class="sub">Security and operator audit trail.</p>
+              </div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">Audit</div>
+                  <h3>Security Log</h3>
+                </div>
+                <span class="pill neutral" id="logs-count">0 entries</span>
+              </div>
+              <div class="table-wrap tall">
+                <table class="table">
+                  <thead>
+                    <tr><th>When</th><th>Action</th><th>Player</th><th>Detail</th></tr>
+                  </thead>
+                  <tbody id="logs-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="tabpane" id="tab-security">
+            <div class="page-head">
+              <div>
+                <h2>🔨 Ban requests</h2>
+                <p class="sub">Submitted ban requests and console access rules.</p>
+              </div>
+              <button class="btn small primary" data-action="refresh" type="button">🔄 Refresh</button>
+            </div>
+            <div class="grid-2">
+              <section class="card wide">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Requests</div>
+                    <h3>Submitted Ban Requests</h3>
+                  </div>
+                  <span class="pill neutral" id="req-count">0 requests</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr><th>ID</th><th>Target</th><th>Reporter</th><th>Reason</th><th>Status</th><th>When</th><th class="right">Action</th></tr>
+                    </thead>
+                    <tbody id="req-body"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Session</div>
+                    <h3>Console Security</h3>
+                  </div>
+                  <span class="pill ok">Protected</span>
+                </div>
+                <ul class="info-list" id="sec-info"></ul>
+              </section>
+            </div>
+          </section>
+
+          <section class="tabpane" id="tab-settings">
+            <div class="page-head">
+              <div>
+                <h2>⚙️ Settings</h2>
+                <p class="sub">Console information and session controls.</p>
+              </div>
+            </div>
+            <section class="card">
+              <div class="card-head"><h3>✅ Trusted admins</h3></div>
+              <div class="form-row">
+                <input id="adm-input" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="32-character serial">
+                <button class="btn primary" data-action="addTrusted" type="button">➕ Add admin</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Name</th><th>Serial</th><th class="right">Action</th></tr></thead>
+                  <tbody id="adm-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>📝 Reporters</h3><span class="pill ok" id="ov-rep-pill">Allowed</span></div>
+              <p class="card-copy">Reporters can send ban requests but cannot open the console.</p>
+              <div class="form-row">
+                <input id="ov-rep-input" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="32-character serial">
+                <button class="btn primary" id="ov-rep-add" data-action="addReporter" type="button">➕ Add reporter</button>
+              </div>
+              <div id="ov-rep-hint" class="hint"></div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Serial</th><th>Role</th><th class="right">Action</th></tr></thead>
+                  <tbody id="ov-rep-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <div class="grid-2">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">System</div>
+                    <h3>Console Information</h3>
+                  </div>
+                </div>
+                <ul class="info-list" id="set-info"></ul>
+              </section>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Controls</div>
+                    <h3>Session Controls</h3>
+                  </div>
+                </div>
+                <p class="card-copy">Refreshing pulls the latest snapshot and audit entries from the server. Signing out revokes the console session immediately.</p>
+                <div class="card-actions">
+                  <button class="btn primary" data-action="refresh" type="button">🔄 Refresh</button>
+                  <button class="btn danger-soft" data-action="close" type="button">Sign out &amp; close</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+
+        <footer class="foot">
+          <span>Anti Gaming Chair — Operations Console</span>
+          <span id="foot-session"></span>
+        </footer>
+      </div>
+    </section>
+
+    <section id="view-desk" class="view console-view hidden">
+      <div class="shell">
+        <nav class="topnav">
+          <span class="desk-title">Anti Gaming Chair &mdash; Report Desk</span>
+          <span class="pill neutral" id="desk-role">Reporter</span>
+          <div class="nav-spacer"></div>
+          <button class="btn small ghost" id="desk-refresh" data-action="refresh" type="button">Refresh</button>
+          <button class="btn small danger-soft" id="desk-close" data-action="close" type="button">Close</button>
+        </nav>
+        <div class="content">
+          <div class="page-head">
+            <div>
+              <h2>📝 Report Desk</h2>
+              <p class="sub">Submit ban requests with evidence for review by the console owner.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">New submission</div>
+                  <h3>New Ban Request</h3>
+                </div>
+              </div>
+              <div class="field">
+                <label for="desk-target">Target player</label>
+                <input id="desk-target" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Player ID, name, or 32-character serial">
+              </div>
+              <div class="field">
+                <label for="desk-reason">Reason</label>
+                <input id="desk-reason" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="Describe the violation">
+              </div>
+              <div class="field">
+                <label for="desk-evidence">Evidence</label>
+                <input id="desk-evidence" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Optional screenshots, logs or notes">
+              </div>
+              <div id="desk-form-status" class="hint"></div>
+              <div class="card-actions">
+                <button class="btn primary" id="desk-submit" type="button">Submit request</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">Reports</div>
+                  <h3>Submitted Requests</h3>
+                </div>
+                <span class="pill neutral" id="desk-req-count">0 requests</span>
+              </div>
+              <div class="table-wrap tall">
+                <table class="table">
+                  <thead>
+                    <tr><th>Target</th><th>Requester</th><th>Reason</th><th>Status</th><th>When</th><th class="right">Action</th></tr>
+                  </thead>
+                  <tbody id="desk-req-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card wide">
+              <div class="card-head">
+                <div>
+                  <div class="eyebrow">Activity</div>
+                  <h3>Activity Log</h3>
+                </div>
+              </div>
+              <div id="desk-logs" class="feed"></div>
+            </section>
+          </div>
+        </div>
+        <footer class="foot">
+          <span>Anti Gaming Chair — Report Desk</span>
+          <span id="desk-foot"></span>
+        </footer>
+      </div>
+    </section>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <h3 id="modal-title"></h3>
+        <p id="modal-sub" class="sub"></p>
+        <div id="modal-ban">
+          <div class="modal-row">
+            <label><input type="checkbox" id="m-serial" checked> Serial</label>
+            <label><input type="checkbox" id="m-ip" checked> IP</label>
+            <label><input type="checkbox" id="m-name"> Name</label>
+            <label><input type="checkbox" id="m-account"> Account</label>
+          </div>
+          <div class="modal-row">
+            <label><input type="radio" name="m-time" value="3600"> 1 hour</label>
+            <label><input type="radio" name="m-time" value="86400"> 1 day</label>
+            <label><input type="radio" name="m-time" value="604800"> 7 days</label>
+            <label><input type="radio" name="m-time" value="2592000"> 30 days</label>
+            <label><input type="radio" name="m-time" value="0" checked> Permanent</label>
+          </div>
+        </div>
+        <input id="m-reason" type="text" maxlength="100" autocomplete="off" placeholder="Reason">
+        <div class="card-actions">
+          <button type="button" class="btn ghost" id="m-cancel">Cancel</button>
+          <button type="button" class="btn danger-soft" id="m-ok">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resize-grip" title="Drag to resize"></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
