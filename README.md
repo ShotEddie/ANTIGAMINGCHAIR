@@ -32,6 +32,7 @@ Change the password hashes in `config.lua` before using (don't be that guy).
 If other scripts teleport players a lot:
 ```lua
 exports.AGC:allowTeleport(player, 6000)
+```
 
 **Notes**
 - Client-side reports are off by default (safer)
