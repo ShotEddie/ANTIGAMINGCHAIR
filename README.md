@@ -2,10 +2,10 @@
 
 ---
 
+**MTA:SA Anticheat · v1.2.2**  
+
 **This project is discontinued.**  
 No more updates will be released. Feel free to modify, improve, or break it however you want.
-
-**MTA:SA Anticheat · v1.2.2**  
 
 ---
 
