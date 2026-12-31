@@ -64,4 +64,4 @@ panelPasswordHash = "$2y$12$jyBIx.tTNM.Q7JRLEYRBoOuPcOa71XLCvUoHX6vn8luqV3Y3qmbk
 - This version has no proper polished UI yet
 
 ### Credits
-Lua code was written with assistance from **Claude** and **DeepSeek**.
+Lua code was written with assistance from **@Claude** and **@DeepSeek**.
