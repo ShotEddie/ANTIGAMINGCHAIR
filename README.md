@@ -1,7 +1,6 @@
 # Anti Gaming Chair (AGC)
 
 **MTA:SA Anticheat · v1.2.2**  
-Author: **EDWARD**
 
 ---
 
