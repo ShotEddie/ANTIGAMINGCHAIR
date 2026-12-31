@@ -1,6 +1,5 @@
 # Anti Gaming Chair (AGC)
 
----
 
 **MTA:SA Anticheat · v1.2.2**  
 
@@ -34,6 +33,9 @@ High score → panel starts screaming + easy kick/ban.
 | `/agcreport [player] [reason]` | Submit a ban request (for reporters) |
 
 **Panel**  
+The panel has a cyberpunk design and is fully written in HTML/CSS/JS.  
+You can resize it, add effects, change colors, or completely restyle it.  
+Lots of customization options are available — just dig into the files in `client/panel/`.
 Web panel for admins. Live detections, evidence, ban/kick/unban.  
 Change the password hashes in `config.lua` before using (don't be that guy).
 
@@ -42,10 +44,18 @@ Change the password hashes in `config.lua` before using (don't be that guy).
 2. Edit `server/config.lua` → put your serials in `adminSerials`
 3. `start AGC`
 
-If other scripts teleport players a lot:
+**Login Security**  
+All panel passwords are stored as **bcrypt** hashes.  
+They cannot be cracked or reversed.
+
+To change the username or password, you must generate new bcrypt hashes and replace these values in `server/config.lua`:
+
 ```lua
-exports.AGC:allowTeleport(player, 6000)
+panelSecretHash = "$2y$12$O8VN33f2w2BVFzf3ZaouMOnHovv0Atj3T.APaU.Bs4Aayy2ejELO6",
+panelOwnerHash  = "$2y$12$3N.SF8kEFdB4uQ2q6UE3XuGF2M2fN7zjbtCclWh1XPJYa.JL7xBsO",
+panelPasswordHash = "$2y$12$jyBIx.tTNM.Q7JRLEYRBoOuPcOa71XLCvUoHX6vn8luqV3Y3qmbki",
 ```
+- You can generate bcrypt hashes from any online bcrypt generator website.
 
 **Notes**
 - Client-side reports are off by default (safer)
