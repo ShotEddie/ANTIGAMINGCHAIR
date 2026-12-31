@@ -62,3 +62,6 @@ panelPasswordHash = "$2y$12$jyBIx.tTNM.Q7JRLEYRBoOuPcOa71XLCvUoHX6vn8luqV3Y3qmbk
 - Join & teleport grace periods exist so legit scripts don't trigger it
 - Most thresholds are already tuned, just tweak if needed
 - This version has no proper polished UI yet
+
+### Credits
+Lua code was written with assistance from **Claude** and **DeepSeek**.
